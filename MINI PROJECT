@@ -1,0 +1,43 @@
+package Pratices;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+
+public class Miniproject {
+
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+		WebDriver driver;
+		WebElement dogLink;
+		String url = "https://petstore.octoperf.com/actions/Catalog.action";
+		String dogLinklocater = "img[src='../images/dogs_icon.gif']";
+		String productpage = "categoryId=DOGS";
+		String productxpath = "//a[text()='K9-BD-01']";
+		String addtocartpage = "//a[text()='Add to Cart']";
+		String addtocartbutton = "(//a[text()='A]dd to Cart')";
+		
+		
+		driver = new ChromeDriver();
+		driver.get(url);
+		dogLink = driver.findElement(By.cssSelector(dogLinklocater));
+		dogLink.click();
+		
+		if (driver.getCurrentUrl().contains(productpage)) {
+			driver.findElement(By.xpath(productxpath)).click();
+			System.out.println("product click");
+		}
+		if (driver.getCurrentUrl().contains("addtocartpage")) {
+			driver.findElement(By.xpath(addtocartpage)).click();
+			System.out.println("product added to cart");
+		}
+		
+			
+		
+	}
+
+}
